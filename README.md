@@ -11,72 +11,45 @@
 ▣ Project Structure
 
 ```text
-```text
-DISCORD-MUSIC-BOT/
-├── .github/
-│   └── workflows/
-├── assets/
-│   └── banner.png
-├── cogs/
-│   ├── __init__.py
-│   ├── music.py
-│   └── player_controls.py
-├── services/
-│   ├── __init__.py
-│   ├── music_service.py
-│   └── queue_service.py
-├── tests/
-│   ├── __init__.py
-│   ├── test_music_service.py
-│   ├── test_queue.py
-│   └── test_validators.py
-├── utils/
-│   ├── __init__.py
-│   ├── embeds.py
-│   └── validators.py
-├── .env.example
-├── .gitignore
-├── application.yml
-├── bot.py
-├── config.py
-├── LICENSE
-├── README.md
-├── requirements.txt
-├── start-bot.bat
-└── start-lavalink.bat
-```
+*No explicit structure section.*
 ```
 
 ❖ Key Features
 
-- Lavalink v4 architecture powered by Wavelink 3.5 with WebSocket audio encoding.
-- 14 native Discord application slash commands with parameter auto-completion and validation.
-- Interactive Discord UI button controls attached directly to player embeds.
-- Isolated per-guild queuing supporting single-track and whole-queue loop modes.
-- Automated voice channel departure on inactivity or listener abandonment.
-- Automated unit test suite covering queue pagination, loop math, and provider fallback logic.
+*List features here.*
 
 ➵ Quick Start
 
-1. Ensure Python 3.12+ and Java Runtime Environment (JRE 17 or 21) are installed, and obtain `Lavalink.jar` (Lavalink v4.x).
-2. Clone the repository and install dependencies:
-```bash
-git clone https://github.com/ISBANDURAHUMAN-R/DISCORD-MUSIC-BOT.git
-cd DISCORD-MUSIC-BOT
-python -m pip install -r requirements.txt
-```
-3. Configure environment variables:
-```bash
-cp .env.example .env
+*Fast start instructions.*
 
 ⬢ Technologies Used
 
-- **Language & Runtime:** Python 3.12+, Java 21 LTS (for Lavalink)
-- **Bot Framework & Audio:** `discord.py` 2.x, Wavelink 3.5, Lavalink v4
-- **Testing:** `pytest`
-- **Configuration:** `.env`, `application.yml`
+*List tech.*
 
 ➴ System Architecture
+
+```mermaid
+flowchart TD
+    User["Discord\nGuild<br/>Me\nmbers"] --> Slash["Discord\nSlash<br/>Co\nmmands<br/\n>(/play,\n/queue)"]
+    Slash --> Gateway["Discord\nGateway<br/>\n&\ndiscord.py"]
+    Gateway --> Cogs["Music\nCogs\n&<br/>State\nVal\nidators"]
+    Cogs --> Wavelink["Wavelink\n3.5<br/>Cli\nent"]
+    Wavelink -->|"WebSocket IPC &<br/>Audio Stream"| Lavalink["Lavalink\nv4<br/>Java\nNode"]
+    Lavalink -->|"PCM Packets"| VoiceChannel["Discord\nVoice<br/>Ch\nannel\n(UDP)"]
+```
+
+```mermaid
+flowchart TD
+    Start["Start\nLavalink\n&<br/>Run\npython\nbot.py"] --> Connect["Connect\nBot\nto<br/>Discord\n&\nLavalink"]
+    Connect --> Cmd["User\nInvokes<br/>/pl\nay\nQuery"]
+    Cmd --> Validate["Validate\nVoice\nState<br/>&\nPe\nrmissions"]
+    Validate --> Resolve["Resolve\nTrack\nvia<br/>MusicSe\nrvice"]
+    Resolve --> Queue["Push\nTrack\nto<br/>Guild\nQ\nueueService"]
+    Queue --> Play["Stream\nAudio\n&<br/>Post\nPlayer\nEmbed"]
+    Play --> Controls{"Button or<br/>Inactivity?"}
+    Controls -- Button --> Update["Update\nPlayback\n/<br/>Queue\nState"]
+    Controls -- Idle --> Leave["Auto-Disconnect<br/>V\n\noice Channel"]
+```
 
 ```mermaid
 flowchart TD
@@ -107,16 +80,7 @@ flowchart TD
 
 ▲ Installation
 
-1. Ensure Python 3.12+ and Java Runtime Environment (JRE 17 or 21) are installed, and obtain `Lavalink.jar` (Lavalink v4.x).
-2. Clone the repository and install dependencies:
-```bash
-git clone https://github.com/ISBANDURAHUMAN-R/DISCORD-MUSIC-BOT.git
-cd DISCORD-MUSIC-BOT
-python -m pip install -r requirements.txt
-```
-3. Configure environment variables:
-```bash
-cp .env.example .env
+*Installation steps.*
 
 ※ Developer
 
